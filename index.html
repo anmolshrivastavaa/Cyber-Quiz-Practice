@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Information Security & Cyber Forensics Quiz Hub</title>
+    <!-- Google Fonts: Inter for UI, Outfit for Headers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Modern Design System & Variables (Cyber Security Green/Teal Theme) */
+        :root {
+            --bg-primary: #060a13;
+            --bg-secondary: #0b1325;
+            --bg-glass: rgba(11, 19, 37, 0.6);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #475569;
+            
+            /* Feedback colors */
+            --color-correct: #10b981;
+            --color-wrong: #ef4444;
+            --color-correct-bg: rgba(16, 185, 129, 0.1);
+            --color-wrong-bg: rgba(239, 68, 68, 0.1);
+            
+            --gradient-accent: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            --glow-accent: rgba(0, 242, 254, 0.15);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 254, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(79, 172, 254, 0.06) 0%, transparent 40%);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Layout Container */
+        .app-container {
+            display: flex;
+            flex: 1;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            gap: 2rem;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 300px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-height: calc(100vh - 4rem);
+            overflow-y: auto;
+        }
+
+        .sidebar-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .sidebar-header p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            list-style: none;
+        }
+
+        .nav-item button {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-item button:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.03);
+            border-color: var(--border-glass);
+        }
+
+        .nav-item button.active {
+            color: var(--text-primary);
+            background: var(--gradient-accent);
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.25);
+            border-color: transparent;
+        }
+
+        .week-status-badge {
+            font-size: 0.65rem;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .week-status-badge.active-status { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .week-status-badge.empty-status { background: rgba(255, 255, 255, 0.03); color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.05); }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Glassmorphic Card for Quiz Viewport */
+        .quiz-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 500px;
+        }
+
+        /* Placeholder Screen for Empty Weeks */
+        .placeholder-screen {
+            text-align: center;
+            padding: 3rem 1.5rem;
+        }
+
+        .placeholder-screen i {
+            font-size: 4rem;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .placeholder-screen h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .placeholder-screen p {
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            font-size: 1.05rem;
+        }
+
+        /* Active Quiz Screen Styles */
+        .quiz-active-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-tracker {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .quiz-score-badge {
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            color: #00f2fe;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .quiz-progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            background: var(--gradient-accent);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .question-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 2rem;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .option-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1.5px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 1.1rem 1.5rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-align: left;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .option-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(0, 242, 254, 0.3);
+            color: var(--text-primary);
+        }
+
+        .option-item.selected {
+            background: rgba(0, 242, 254, 0.05);
+            border-color: #00f2fe;
+            color: var(--text-primary);
+        }
+
+        .option-item.correct {
+            background: var(--color-correct-bg) !important;
+            border-color: var(--color-correct) !important;
+            color: var(--text-primary) !important;
+        }
+
+        .option-item.wrong {
+            background: var(--color-wrong-bg) !important;
+            border-color: var(--color-wrong) !important;
+            color: var(--text-primary) !important;
+        }
+
+        .option-indicator {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 2px solid var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: var(--transition-smooth);
+            flex-shrink: 0;
+        }
+
+        .option-item:hover .option-indicator {
+            border-color: var(--text-secondary);
+        }
+
+        .option-item.correct .option-indicator {
+            background: var(--color-correct) !important;
+            border-color: var(--color-correct) !important;
+            color: #fff !important;
+        }
+
+        .option-item.wrong .option-indicator {
+            background: var(--color-wrong) !important;
+            border-color: var(--color-wrong) !important;
+            color: #fff !important;
+        }
+
+        /* Quiz Action Area */
+        .quiz-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+
+        .action-btn {
+            background: var(--gradient-accent);
+            color: var(--bg-primary);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.25);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.35);
+        }
+
+        /* Results Screen */
+        .quiz-results {
+            text-align: center;
+        }
+
+        .score-circle-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 2rem;
+        }
+
+        .score-svg {
+            transform: rotate(-90deg);
+        }
+
+        .score-bg-circle {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.05);
+            stroke-width: 12px;
+        }
+
+        .score-progress-circle {
+            fill: none;
+            stroke: url(#scoreGradient);
+            stroke-width: 12px;
+            stroke-linecap: round;
+            stroke-dasharray: 502;
+            stroke-dashoffset: 502;
+            transition: stroke-dashoffset 1.5s ease-in-out;
+        }
+
+        .score-text-val {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .score-number {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .score-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .results-motivation {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .results-desc {
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+        }
+
+        .quiz-breakdown {
+            text-align: left;
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 12px;
+            border: 1px solid var(--border-glass);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .breakdown-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.92rem;
+        }
+
+        .breakdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .breakdown-q-title {
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 75%;
+        }
+
+        .breakdown-status {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .breakdown-status.correct { color: var(--color-correct); }
+        .breakdown-status.incorrect { color: var(--color-wrong); }
+
+        /* Custom Scrollbar for sidebar */
+        .sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Footer styling */
+        footer {
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            .sidebar {
+                width: 100%;
+                position: static;
+                padding: 1.5rem;
+                max-height: 300px;
+            }
+            .quiz-card {
+                padding: 1.5rem;
+                min-height: 400px;
+            }
+            .question-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Forensics Hub</h2>
+            <p>12-Week Practice Assistant</p>
+        </div>
+        
+        <nav>
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <button class="active" onclick="switchWeek(1)">
+                        <span>Week 1</span>
+                        <span class="week-status-badge active-status" id="badge-w1">Active</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button onclick="switchWeek(2)">
+                        <span>Week 2</span>
+                        <span class="week-status-badge active-status" id="badge-w2">Active</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button onclick="switchWeek(3)">
+                        <span>Week 3</span>
+                        <span class="week-status-badge empty-status" id="badge-w3">Empty</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button onclick="switchWeek(4)">
+                        <span>Week 4</span>
+                        <span class="week-status-badge empty-status" id="badge-w4">Empty</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button onclick="switchWeek(5)">
+                        <span>Week 5</span>
+                        <span class="week-status-badge empty-status" id="badge-w5">Empty</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button onclick="switchWeek(6)">
+                        <span>Week 6</span>
+                        <span class="week-status-badge empty-status" id="badge-w6">Empty</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button onclick="switchWeek(7)">
+                        <span>Week 7</span>
+                        <span class="week-status-badge empty-status" id="badge-w7">Empty</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button onclick="switchWeek(8)">
+                        <span>Week 8</span>
+                        <span class="week-status-badge empty-status" id="badge-w8">Empty</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button onclick="switchWeek(9)">
+                        <span>Week 9</span>
+                        <span class="week-status-badge empty-status" id="badge-w9">Empty</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button onclick="switchWeek(10)">
+                        <span>Week 10</span>
+                        <span class="week-status-badge empty-status" id="badge-w10">Empty</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button onclick="switchWeek(11)">
+                        <span>Week 11</span>
+                        <span class="week-status-badge empty-status" id="badge-w11">Empty</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button onclick="switchWeek(12)">
+                        <span>Week 12</span>
+                        <span class="week-status-badge empty-status" id="badge-w12">Empty</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="quiz-card">
+            
+            <!-- Quiz Welcome Screen -->
+            <div id="quiz-welcome" class="placeholder-screen" style="display: none;">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h2 id="welcome-title">Week 1 Quiz</h2>
+                <p id="welcome-desc">Practice with 10 questions to master Week 1 topics.</p>
+                <button class="start-btn action-btn" onclick="startQuiz()">
+                    Start Practice <i class="fa-solid fa-play"></i>
+                </button>
+            </div>
+
+            <!-- Quiz Active Screen -->
+            <div id="quiz-active" style="display: none;">
+                <div class="quiz-active-header">
+                    <span class="question-tracker" id="quiz-question-tracker">Question 1 of 10</span>
+                    <span class="quiz-score-badge" id="quiz-score-badge">Score: 0/10</span>
+                </div>
+                <div class="quiz-progress-bar">
+                    <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+                </div>
+
+                <div id="question-card">
+                    <h3 class="question-title" id="quiz-question-title">Question goes here?</h3>
+                    <div class="options-list" id="quiz-options-list">
+                        <!-- Options generated dynamically -->
+                    </div>
+                </div>
+
+                <div class="quiz-actions">
+                    <button class="action-btn" id="quiz-next-btn" onclick="goToNextQuestion()" style="visibility: hidden;">
+                        Next Question <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Results Screen -->
+            <div id="quiz-results" class="quiz-results" style="display: none;">
+                <div class="score-circle-container">
+                    <svg class="score-svg" width="180" height="180">
+                        <defs>
+                            <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00f2fe" />
+                                <stop offset="100%" stop-color="#4facfe" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="score-bg-circle" cx="90" cy="90" r="80"></circle>
+                        <circle class="score-progress-circle" id="score-progress-circle" cx="90" cy="90" r="80"></circle>
+                    </svg>
+                    <div class="score-text-val">
+                        <span class="score-number" id="result-score-num">0/10</span>
+                        <span class="score-label">Correct</span>
+                    </div>
+                </div>
+
+                <h3 class="results-motivation" id="result-motivation">Well Done!</h3>
+                <p class="results-desc" id="result-desc">You completed the quiz.</p>
+
+                <div class="quiz-breakdown">
+                    <div class="breakdown-title">Performance Summary</div>
+                    <div id="breakdown-list">
+                        <!-- Question summary breakdown generated dynamically -->
+                    </div>
+                </div>
+
+                <button class="start-btn action-btn" onclick="startQuiz()">
+                    Restart Quiz <i class="fa-solid fa-rotate-right"></i>
+                </button>
+            </div>
+
+            <!-- Under Construction Screen for empty weeks -->
+            <div id="quiz-empty" class="placeholder-screen">
+                <i class="fa-solid fa-hourglass-half"></i>
+                <h2 id="empty-title">Week 2 Quiz</h2>
+                <p>This week's quiz is empty. Please paste your Week 2 questions in the chat, and I will update this dashboard instantly! 🚀</p>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<footer>
+    <p>Information Security & Cyber Forensics Quiz Hub | Continuous Assessment Loop</p>
+</footer>
+
+<script>
+    // Unified Quiz Database (12 Weeks)
+    const quizDatabase = {
+        1: [
+            {
+                question: "Identify the one, which is NOT “Unstructured” data?",
+                options: [
+                    "Tables in Relational Data Model",
+                    "E-mail",
+                    "Video",
+                    "Audio"
+                ],
+                correct: 0
+            },
+            {
+                question: "What name is given to data which is on a continuous scale with a neural zero?",
+                options: [
+                    "Categorical Data",
+                    "Ranked Data",
+                    "Ratio Data",
+                    "Interval Data"
+                ],
+                correct: 2
+            },
+            {
+                question: "Availability of your class results data on the college website is an example of:",
+                options: [
+                    "Streaming Data",
+                    "Perishable Data",
+                    "Online Data",
+                    "Real-time Data"
+                ],
+                correct: 2
+            },
+            {
+                question: "Which one of the following is an example of secondary data?",
+                options: [
+                    "Data from established journals",
+                    "Data from employees using a survey questionnaire",
+                    "Data from computerized databases",
+                    "Data from established journals and Data from computerized databases"
+                ],
+                correct: 3
+            },
+            {
+                question: "Clickstream data is not an example of:",
+                options: [
+                    "Static data",
+                    "Perishable data",
+                    "Online data",
+                    "Static data and Perishable data"
+                ],
+                correct: 0
+            },
+            {
+                question: "Which one of the following supports transaction data in detail?",
+                options: [
+                    "Data Warehousing",
+                    "Data Mart",
+                    "Database system",
+                    "Data Cube"
+                ],
+                correct: 2
+            },
+            {
+                question: "What is meant by the phrase ''information overload?''",
+                options: [
+                    "When our brains try to process more details than we can handle.",
+                    "Having access to various forms of information due to IT",
+                    "Having more data available than information",
+                    "None of the options"
+                ],
+                correct: 0
+            },
+            {
+                question: "Tacit knowledge is not:",
+                options: [
+                    "Expandable",
+                    "Shareable",
+                    "Transmittable",
+                    "Diffusive"
+                ],
+                correct: 2
+            },
+            {
+                question: "Knowledge that is written down in the form of instructions is a form of what?",
+                options: [
+                    "Tacit knowledge",
+                    "Explicit knowledge",
+                    "Embodied knowledge",
+                    "Deep knowledge"
+                ],
+                correct: 1
+            },
+            {
+                question: "In the context of organizational knowledge, how would embedded knowledge best be described?",
+                options: [
+                    "Individual tacit knowledge",
+                    "Shared meanings and understandings in an organization",
+                    "Knowledge in organizational routines",
+                    "Knowledge in manuals and databases"
+                ],
+                correct: 2
+            },
+            {
+                question: "What type of data “Number of Pages in a Book” is?",
+                options: [
+                    "Nominal",
+                    "Ordinal",
+                    "Interval",
+                    "Ratio"
+                ],
+                correct: 3
+            },
+            {
+                question: "Which of the following is an example of “Metric” data?",
+                options: [
+                    "Caste",
+                    "Name of States",
+                    "Gender",
+                    "None of the option"
+                ],
+                correct: 3
+            },
+            {
+                question: "Various operations that are carried on data while processing includes",
+                options: [
+                    "Arithmetic Calculations",
+                    "Arranging in a Particular Order",
+                    "Summarizing",
+                    "All of the options"
+                ],
+                correct: 3
+            },
+            {
+                question: "Which of the following data provided, highest insights will be derived?",
+                options: [
+                    "Daily Sales Data",
+                    "Monthly Sales Data",
+                    "Weekly Sales Data",
+                    "Yearly Sales Data"
+                ],
+                correct: 0
+            },
+            {
+                question: "What involves separating data into various categories?",
+                options: [
+                    "Sorting",
+                    "Classification",
+                    "Validation",
+                    "Summarizing"
+                ],
+                correct: 1
+            },
+            {
+                question: "Daily attendance of class is an example of:",
+                options: [
+                    "Operation information",
+                    "Tactical information",
+                    "Strategic information",
+                    "None of the options"
+                ],
+                correct: 0
+            },
+            {
+                question: "Words, numbers, pictures presented without any context is known as:",
+                options: [
+                    "Data",
+                    "Information",
+                    "Knowledge",
+                    "Wisdom"
+                ],
+                correct: 0
+            },
+            {
+                question: "Which one of the following is correct sequence or hierarchy?",
+                options: [
+                    "Data, Information, Wisdom, knowledge",
+                    "Wisdom, knowledge, information, data",
+                    "Data, Information, Knowledge, Wisdom",
+                    "Wisdom, Information, Knowledge, Data"
+                ],
+                correct: 2
+            },
+            {
+                question: "Information reduces uncertainty. This theory is developed by:",
+                options: [
+                    "Charles Babbage",
+                    "Bill Gates",
+                    "Claude Shannon",
+                    "Simon"
+                ],
+                correct: 2
+            },
+            {
+                question: "Company manual for repair of car is example of:",
+                options: [
+                    "Tacit knowledge",
+                    "Explicit knowledge",
+                    "Implicit knowledge",
+                    "Wisdom"
+                ],
+                correct: 1
+            }
+        ],
+        2: [
+            {
+                question: "Which of the following is not mandatory implementation in information system?",
+                options: [
+                    "Information technology",
+                    "Feedback",
+                    "Control",
+                    "Analysis"
+                ],
+                correct: 0
+            },
+            {
+                question: "Information system in an organization can help:",
+                options: [
+                    "Managers of organization",
+                    "Suppliers for the organization",
+                    "Customers of the organization",
+                    "All of the options"
+                ],
+                correct: 3
+            },
+            {
+                question: "Information systems help the organization in:",
+                options: [
+                    "Organization growth",
+                    "Competitive advantage",
+                    "Survival",
+                    "All of the options"
+                ],
+                correct: 3
+            },
+            {
+                question: "The success of information system in an organization does not depend on:",
+                options: [
+                    "User satisfaction",
+                    "System quality",
+                    "Service quality",
+                    "None of the option"
+                ],
+                correct: 3
+            },
+            {
+                question: "Which one of the following is not a part of information system security?",
+                options: [
+                    "Confidentiality",
+                    "Durability",
+                    "Integrity",
+                    "Availability"
+                ],
+                correct: 1
+            },
+            {
+                question: "Which software can you use for “Goal Seeking option”?",
+                options: [
+                    "Microsoft Excel",
+                    "Microsoft Access",
+                    "Microsoft PowerPoint",
+                    "None of the options"
+                ],
+                correct: 0
+            },
+            {
+                question: "Herbert Simon Model concept is used in:",
+                options: [
+                    "MIS",
+                    "MRS",
+                    "DSS",
+                    "ERP"
+                ],
+                correct: 2
+            },
+            {
+                question: "Business Process Reengineering (BPR) principle is used in any:",
+                options: [
+                    "DSS",
+                    "ERP",
+                    "ES",
+                    "OSS"
+                ],
+                correct: 1
+            },
+            {
+                question: "Information system that is for extended enterprise (external) and not for internal:",
+                options: [
+                    "CRM",
+                    "SCM",
+                    "ERP",
+                    "CRM and SCM"
+                ],
+                correct: 3
+            },
+            {
+                question: "Top level management uses the following information system:",
+                options: [
+                    "EIS",
+                    "DSS",
+                    "MIS",
+                    "OSS"
+                ],
+                correct: 0
+            },
+            {
+                question: "Select the user classification which best describes a railway reservation clerk.",
+                options: [
+                    "Computer specialist",
+                    "End user",
+                    "Data administrator",
+                    "Programmer"
+                ],
+                correct: 1
+            },
+            {
+                question: "The information system is designed in such a way that it will provide information to:",
+                options: [
+                    "Top management",
+                    "Middle management",
+                    "Lower management",
+                    "All levels of management"
+                ],
+                correct: 3
+            },
+            {
+                question: "In which of the following, the information required is generally quite old, aggregate, external, wide scope and less frequently used?",
+                options: [
+                    "Strategic planning",
+                    "Operation control",
+                    "Management control",
+                    "All of the options"
+                ],
+                correct: 0
+            },
+            {
+                question: "Which of the following statement is/are false?",
+                options: [
+                    "An organization well equipped with advanced IT and IT personnel may not have proper IS.",
+                    "Information system increases uncertainty",
+                    "In a CBIS, the system utilizes models for analysis, planning, control and decision-making.",
+                    "All of the options"
+                ],
+                correct: 1
+            },
+            {
+                question: "Identify the statement, which does not describe a manual information system.",
+                options: [
+                    "Limited or no opportunity working with IS in an interactive way",
+                    "Data duplicate causes inconsistencies",
+                    "Centralized data files/database",
+                    "Decision-making is not readily supported"
+                ],
+                correct: 2
+            },
+            {
+                question: "Railway reservation is an example of the following information system.",
+                options: [
+                    "MRS",
+                    "DSS",
+                    "TPS",
+                    "EIS"
+                ],
+                correct: 2
+            },
+            {
+                question: "Identify the one, which is NOT a characteristic of an expert system.",
+                options: [
+                    "Computer programs",
+                    "Use of specialized symbolic reasoning",
+                    "Use of heuristic reasoning",
+                    "None of the options"
+                ],
+                correct: 3
+            },
+            {
+                question: "Database system is one component of the following information system.",
+                options: [
+                    "MSS",
+                    "DSS",
+                    "EIS",
+                    "All of the options"
+                ],
+                correct: 3
+            },
+            {
+                question: "The information system designed for controlling is:",
+                options: [
+                    "TPS",
+                    "MIS",
+                    "DSS",
+                    "ES"
+                ],
+                correct: 1
+            },
+            {
+                question: "Which one is NOT a component of DSS?",
+                options: [
+                    "Data component",
+                    "Dialog component",
+                    "Model component",
+                    "None of the options"
+                ],
+                correct: 3
+            }
+        ],
+        3: [],
+        4: [],
+        5: [],
+        6: [],
+        7: [],
+        8: [],
+        9: [],
+        10: [],
+        11: [],
+        12: []
+    };
+
+    let selectedWeek = 1;
+    let currentQuestionIndex = 0;
+    let quizScore = 0;
+    let quizAnswersSelected = [];
+    let quizResultsLog = [];
+
+    // Switch Week Tab
+    function switchWeek(weekNum) {
+        selectedWeek = weekNum;
+        
+        // Update nav active styling
+        const buttons = document.querySelectorAll('.nav-item button');
+        buttons.forEach((btn, idx) => {
+            if (idx === (weekNum - 1)) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+
+        // Hide screens
+        document.getElementById('quiz-welcome').style.display = 'none';
+        document.getElementById('quiz-active').style.display = 'none';
+        document.getElementById('quiz-results').style.display = 'none';
+        document.getElementById('quiz-empty').style.display = 'none';
+
+        // Check if data exists
+        const questions = quizDatabase[weekNum];
+        if (questions && questions.length > 0) {
+            // Show welcome screen
+            document.getElementById('welcome-title').textContent = `Week ${weekNum} Quiz`;
+            document.getElementById('welcome-desc').textContent = `Practice with ${questions.length} questions to master Week ${weekNum} topics.`;
+            document.getElementById('quiz-welcome').style.display = 'block';
+        } else {
+            // Show empty placeholder
+            document.getElementById('empty-title').textContent = `Week ${weekNum} Quiz`;
+            document.getElementById('quiz-empty').style.display = 'block';
+        }
+    }
+
+    // Start Practice Quiz
+    function startQuiz() {
+        currentQuestionIndex = 0;
+        quizScore = 0;
+        quizResultsLog = [];
+        
+        document.getElementById('quiz-welcome').style.display = 'none';
+        document.getElementById('quiz-results').style.display = 'none';
+        document.getElementById('quiz-active').style.display = 'block';
+
+        loadQuestion();
+    }
+
+    // Load current question
+    function loadQuestion() {
+        const questions = quizDatabase[selectedWeek];
+        const q = questions[currentQuestionIndex];
+        
+        // Reset controls
+        quizAnswersSelected = [];
+        document.getElementById('quiz-next-btn').style.visibility = 'hidden';
+
+        // Header tracker & score
+        document.getElementById('quiz-question-tracker').textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+        document.getElementById('quiz-score-badge').textContent = `Score: ${quizScore}/${questions.length}`;
+        
+        // Progress bar
+        const pct = ((currentQuestionIndex + 1) / questions.length) * 100;
+        document.getElementById('quiz-progress-fill').style.width = pct + '%';
+
+        document.getElementById('quiz-question-title').textContent = q.question;
+
+        // Populate options
+        const listContainer = document.getElementById('quiz-options-list');
+        listContainer.innerHTML = '';
+
+        q.options.forEach((opt, idx) => {
+            const optDiv = document.createElement('div');
+            optDiv.className = 'option-item';
+            optDiv.setAttribute('onclick', `selectOption(${idx})`);
+            
+            const indicator = document.createElement('div');
+            indicator.className = 'option-indicator';
+            indicator.textContent = String.fromCharCode(65 + idx); // A, B, C...
+
+            const text = document.createElement('span');
+            text.textContent = opt;
+
+            optDiv.appendChild(indicator);
+            optDiv.appendChild(text);
+            listContainer.appendChild(optDiv);
+        });
+    }
+
+    // Select Option Action
+    function selectOption(index) {
+        // Prevent double clicking answers
+        if (quizAnswersSelected.length > 0) return;
+
+        quizAnswersSelected = [index];
+        const questions = quizDatabase[selectedWeek];
+        const q = questions[currentQuestionIndex];
+        const options = document.querySelectorAll('.option-item');
+        const isCorrect = (index === q.correct);
+
+        // Styling options immediately
+        options[index].classList.add(isCorrect ? 'correct' : 'wrong');
+        if (!isCorrect) {
+            options[q.correct].classList.add('correct');
+        }
+
+        if (isCorrect) {
+            quizScore++;
+            document.getElementById('quiz-score-badge').textContent = `Score: ${quizScore}/${questions.length}`;
+        }
+
+        // Save progress breakdown log
+        quizResultsLog.push({
+            qNum: currentQuestionIndex + 1,
+            questionText: q.question,
+            correct: isCorrect
+        });
+
+        // Show Next button
+        document.getElementById('quiz-next-btn').style.visibility = 'visible';
+    }
+
+    // Advance to next question
+    function goToNextQuestion() {
+        const questions = quizDatabase[selectedWeek];
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+            loadQuestion();
+        } else {
+            showQuizResults();
+        }
+    }
+
+    // Results screen
+    function showQuizResults() {
+        const questions = quizDatabase[selectedWeek];
+        document.getElementById('quiz-active').style.display = 'none';
+        document.getElementById('quiz-results').style.display = 'block';
+
+        const pct = Math.round((quizScore / questions.length) * 100);
+        document.getElementById('result-score-num').textContent = `${quizScore}/${questions.length}`;
+        
+        // Progress ring circle math
+        const circ = 2 * Math.PI * 80;
+        const progressOffset = circ - (pct / 100) * circ;
+        document.getElementById('score-progress-circle').style.strokeDashoffset = progressOffset;
+
+        const motivation = document.getElementById('result-motivation');
+        const desc = document.getElementById('result-desc');
+        
+        if (pct === 100) {
+            motivation.textContent = "Perfect Score! 🏆";
+            desc.textContent = `You scored 100% on the Week ${selectedWeek} Practice Quiz.`;
+        } else if (pct >= 80) {
+            motivation.textContent = "Excellent Job! 🌟";
+            desc.textContent = `You scored ${pct}% on the Week ${selectedWeek} Practice Quiz.`;
+        } else if (pct >= 50) {
+            motivation.textContent = "Keep Practicing! 👍";
+            desc.textContent = `You scored ${pct}% on the Week ${selectedWeek} Practice Quiz.`;
+        } else {
+            motivation.textContent = "Review Materials! 📚";
+            desc.textContent = `You scored ${pct}% on the Week ${selectedWeek} Practice Quiz.`;
+        }
+
+        // Build question breakdown summaries
+        const list = document.getElementById('breakdown-list');
+        list.innerHTML = '';
+
+        quizResultsLog.forEach(res => {
+            const item = document.createElement('div');
+            item.className = 'breakdown-item';
+
+            const title = document.createElement('span');
+            title.className = 'breakdown-q-title';
+            title.textContent = `Q${res.qNum}: ${res.questionText}`;
+
+            const status = document.createElement('span');
+            status.className = 'breakdown-status ' + (res.correct ? 'correct' : 'incorrect');
+            status.innerHTML = res.correct ? 
+                '<i class="fa-solid fa-circle-check"></i> Correct' : 
+                '<i class="fa-solid fa-circle-xmark"></i> Incorrect';
+
+            item.appendChild(title);
+            item.appendChild(status);
+            list.appendChild(item);
+        });
+    }
+
+    // Initialize View
+    switchWeek(1);
+</script>
+
+</body>
+</html>
